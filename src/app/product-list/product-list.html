@@ -1,0 +1,103 @@
+<!-- <div class="row">
+
+    @for(product of products; track product.id){
+    <div class="card" class="col-md-4" >
+        <img [src]="product.thumbnail" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">{{product.title}} </h5>
+          <p class="card-text">{{product.description}}</p>
+          <p class="card-text">{{product.price}}</p>
+
+          <input class="btn btn-success" type="button" value="addToCart" (click)="selectedProduct(product)">
+          <input class="btn btn-info"  type="button" value="addToFav" (click)="favouriteProduct(product)">
+
+        </div>
+      </div>
+    
+    }
+    </div>
+    <app-product-cart></app-product-cart>
+    <app-favourite-product></app-favourite-product> -->
+
+    <!-- <div class="container mt-4">
+
+      <div class="row">
+        
+        <div class="col-md-8">
+          <div class="row g-3">
+            @for (product of products; track product.id) {
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                  <img [src]="product.thumbnail" class="card-img-top" alt="Product image">
+                  <div class="card-body">
+                    <h5 class="card-title">{{ product.title }}</h5>
+                    <p class="card-text text-muted small">{{ product.description }}</p>
+                    <p class="fw-bold text-success">{{ product.price}}</p>
+                    <div class="d-flex gap-2">
+                      <input class="btn btn-success btn-sm" type="button" value="Add To Cart" (click)="selectedProduct(product)">
+                      <input class="btn btn-info btn-sm" type="button" value="Add To Fav" (click)="favouriteProduct(product)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+    
+       
+        <div class="col-md-4">
+          <div class="sticky-top" style="top: 20px">
+            <div class="flex-fill mb-2 border rounded bg-white p-2 shadow-sm overflow-auto">
+              <h4 class="text-center mb-3 text-success">🛒 Product Cart</h4>
+              <app-product-cart></app-product-cart>
+            </div>
+
+           
+            <div class="flex-fill border rounded bg-white p-2 shadow-sm overflow-auto">
+              <h4 class="text-center mb-3 text-danger">❤️ Favourite Products</h4>
+              <app-favourite-product></app-favourite-product>
+            </div>            
+          </div>
+        </div>
+    
+      </div>
+    </div>
+     -->
+
+     <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="row g-3">
+            <!-- @if(products | async as productList) { -->
+              
+              @for(productData of products |async ; track productData.id) {
+              <div class="col-md-6 col-lg-4">
+                <app-productcard [product]="productData"></app-productcard>
+              </div>
+            }
+          
+          </div>
+        </div>
+    
+        <div class="col-md-4">
+          <div class="sticky-top" style="top: 20px">
+
+            <div class="flex-fill border rounded bg-white p-3 shadow-sm overflow-auto">
+              <h4 class="text-center mb-3 text-success">🛒 Product Cart</h4>
+              <app-product-cart></app-product-cart>
+            </div>
+
+
+            <div class="flex-fill border rounded bg-white p-3 shadow-sm mb-3 overflow-auto">
+              <h4 class="text-center mb-3 text-danger">❤️ Favourite Products</h4>
+              <app-favourite-product></app-favourite-product>
+            </div>
+    
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+    

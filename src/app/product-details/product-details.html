@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+      @for (product of productDetails(); track $index) {
+        @if (product.id == userId) {
+          <div class="col-md-10">
+            <div class="card shadow-lg border-0 p-3">
+              <div class="row g-4 align-items-center">
+  
+                <div class="col-md-5 text-center">
+                  <img 
+                    [src]="product.thumbnail" 
+                    class="img-fluid rounded shadow-sm" 
+                    alt="{{product.title}}">
+                </div>
+  
+                <div class="col-md-7">
+                  <h3 class="fw-bold text-primary mb-3">{{ product.title }}</h3>
+                  <p class="text-muted fst-italic mb-2">{{ product.category }} | {{ product.brand }}</p>
+                  
+                  <p class="lead">{{ product.description }}</p>
+                  
+                  <hr>
+  
+                  <div class="row">
+                    <div class="col-6 mb-2"><strong>Price:</strong> <span class="text-success fw-semibold">{{ product.price}}</span></div>
+                    <div class="col-6 mb-2"><strong>Discount:</strong> {{ product.discountPercentage }}%</div>
+                    <div class="col-6 mb-2"><strong>Rating:</strong> ⭐ {{ product.rating }}</div>
+                    <div class="col-6 mb-2"><strong>Availability:</strong> {{ product.availabilityStatus }}</div>
+                    <div class="col-6 mb-2"><strong>SKU:</strong> {{ product.sku }}</div>
+                    <div class="col-6 mb-2"><strong>Warranty:</strong> {{ product.warrantyInformation }}</div>
+                    <div class="col-12 mb-2"><strong>Shipping:</strong> {{ product.shippingInformation }}</div>
+                    <div class="col-12 mb-2"><strong>Tags:</strong> {{ product.tags}}</div>
+
+                  </div>
+  
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+  

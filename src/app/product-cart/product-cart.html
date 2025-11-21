@@ -1,0 +1,29 @@
+<div class="container mt-3">
+    <div class="row g-3">
+      @for (t of selectedProducts(); track $index) {
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img [src]="t.thumbnail" class="card-img-top rounded" alt="Product image" appShadow>
+            <div class="card-body text-center">
+              
+              
+              <a
+                [routerLink]="['/details', t.id]" 
+                class="card-title fw-semibold text-primary title-hover"
+              >
+                {{ t.title }}
+            </a>
+              
+              <button 
+                class="btn btn-outline-danger btn-sm mt-2" 
+                (click)="removeProduct(t.id)">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+  
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  

@@ -1,0 +1,26 @@
+<div class="row">
+
+    @for(product of productDetails(); track product.id){
+    <div class="card" class="col-md-4" >
+        <img [src]="product.thumbnail" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">{{product.title}} </h5>
+          <p class="card-text">{{product.description}}</p>
+          <p class="card-text">{{product.price}}</p>
+          <p class="card-text">{{product.category}}</p>
+          <p class="card-text">{{product.brand}}</p>
+          <p class="card-text">{{product.sku}}</p>
+          <p class="card-text">{{product.tags}}</p>
+          <p class="card-text">{{product.warrantyInformation}}</p>
+          <p class="card-text">{{product.shippingInformation}}</p>
+          <p class="card-text">{{product.availabilityStatus}}</p>
+          <p class="card-text">{{product.discountPercentage}}</p>
+          <p class="card-text">{{product.rating}}</p>
+
+     
+
+        </div>
+      </div>
+    
+    }
+    </div>

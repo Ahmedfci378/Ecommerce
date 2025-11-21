@@ -1,0 +1,37 @@
+
+
+    
+    <!-- <div class="card" class="col-md-4" >
+        <img [src]="product().thumbnail" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">{{product().title}} </h5>
+          <p class="card-text">{{product().description}}</p>
+          <p class="card-text">{{product().price}}</p>
+
+          <input class="btn btn-success" type="button" value="addToCart" (click)="selectedProduct(product())">
+          <input class="btn btn-info"  type="button" value="addToFav" (click)="favouriteProduct(product())">
+
+        </div>
+      </div> -->
+    
+   
+      <div class="card h-100 shadow-sm">
+        <img [src]="product().thumbnail" class="card-img-top" alt="Product image" />
+        <div class="card-body">
+          <h5 class="card-title">{{ product().title }}</h5>
+          <p class="card-text text-muted small">{{ product().description |descslice:30}}</p>
+          <p class="fw-bold text-success">{{ product().price |currency}}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-success btn-sm" (click)="selectedProduct(product())">
+              Add To Cart
+            </button>
+            <button class="btn btn-info btn-sm" (click)="favouriteProduct(product())">
+              Add To Fav
+            </button>
+          </div>
+        </div>
+      </div>
+    
+
+      
+    

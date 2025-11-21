@@ -1,0 +1,58 @@
+<div class="container mt-5 w-50">
+    <h2 class="text-center mb-4">Login</h2>
+  
+    <form #f="ngForm" (ngSubmit)="login()">
+  
+     
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input
+          type="text"
+          class="form-control"
+          name="username"
+          [(ngModel)]="username"
+          required
+          #usernameRef="ngModel"
+        />
+        @if (usernameRef.invalid && usernameRef.touched) {
+          <div class="text-danger">Username is required</div>
+        }
+      </div>
+  
+     
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          #passwordRef="ngModel"
+        />
+  
+        @if (passwordRef.errors?.['required'] && passwordRef.touched) {
+          <div class="text-danger">Password is required</div>
+        }
+        @if (passwordRef.errors?.['minlength'] && passwordRef.touched) {
+          <div class="text-danger">Password must be at least 6 characters</div>
+        }
+      </div>
+  
+    
+      @if (errorMsg) {
+        <div class="alert alert-danger">{{ errorMsg }}</div>
+      }
+  
+      
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="f.invalid"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+  
